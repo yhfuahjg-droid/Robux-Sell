@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUFFY STORE — Robux Top Up (@Bloxfruitreseller1230)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+Khmer:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090614;
+      --bg-card: rgba(20, 12, 38, 0.92);
+      --bg-card-hover: rgba(34, 19, 64, 0.96);
+      --border-glow: rgba(168, 85, 247, 0.35);
+      --gold: #facc15;
+      --gold-deep: #f59e0b;
+      --crimson: #ef4444;
+      --cyan: #38bdf8;
+      --purple: #a855f7;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Khmer', sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(239, 68, 68, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.25), transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(250, 204, 21, 0.12), transparent 50%),
+        var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 14px 48px;
+    }
+
+    /* Top Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin: 0 -14px 16px;
+      background: rgba(10, 6, 22, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      font-size: 1rem;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #ef4444, #991b1b);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.45);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-main);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-pill.order-online {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #111827;
+      border-color: transparent;
+    }
+
+    /* Custom Tilted Robux Icon */
+    .rbx-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.15em;
+      height: 1.15em;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .rbx-icon svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-14deg);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      position: relative;
+      border-radius: 18px;
+      padding: 18px 16px;
+      background: linear-gradient(160deg, rgba(127, 29, 29, 0.55), rgba(30, 14, 64, 0.92));
+      border: 2px solid rgba(250, 204, 21, 0.45);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 24px rgba(239, 68, 68, 0.25);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tag-promo {
+      background: linear-gradient(90deg, #dc2626, #ea580c);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #fde047;
+    }
+
+    .tag-trust {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fde047;
+    }
+
+    .hero-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      line-height: 1.05;
+      color: #ff3b30;
+      text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000,
+         0 4px 14px rgba(0, 0, 0, 0.8);
+      margin-bottom: 6px;
+    }
+
+    .hero-title span {
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 0.86rem;
+      color: #f1f5f9;
+      margin-bottom: 12px;
+    }
+
+    .delivery-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(9, 6, 20, 0.72);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .delivery-strip .fast {
+      color: #4ade80;
+    }
+
+    .tg-link-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(2, 132, 199, 0.28), rgba(37, 99, 235, 0.28));
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .tg-link-box:hover {
+      border-color: #7dd3fc;
+      background: linear-gradient(90deg, rgba(2, 132, 199, 0.42), rgba(37, 99, 235, 0.42));
+    }
+
+    .perks-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(15, 10, 30, 0.85);
+      border: 1px solid var(--border-glow);
+      border-radius: 12px;
+      padding: 9px 6px;
+      margin-bottom: 18px;
+    }
+
+    /* Section Headings */
+    .section-kicker {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #c084fc;
+      margin-bottom: 4px;
+    }
+
+    .section-headline {
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.65rem;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #facc15, #f472b6, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Order Card */
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .step-num {
+      background: linear-gradient(135deg, #7c3aed, #db2777);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    .step-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+
+    .step-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    /* Input */
+    .input-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .username-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(168, 85, 247, 0.55);
+      background: rgba(8, 5, 18, 0.9);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      margin-bottom: 6px;
+    }
+
+    .username-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.2);
+    }
+
+    .safety-hint {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      margin-bottom: 14px;
+    }
+
+    /* Package Grid */
+    .package-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pkg-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(15, 9, 30, 0.92);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      color: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .pkg-btn:hover {
+      border-color: rgba(250, 204, 21, 0.65);
+      background: var(--bg-card-hover);
+    }
+
+    .pkg-btn.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.16), rgba(168, 85, 247, 0.22));
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.25);
+    }
+
+    .pkg-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .pkg-price {
+      background: var(--gold);
+      color: #111827;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .pkg-tag {
+      position: absolute;
+      top: -8px;
+      right: 8px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+
+    /* Summary & Action Buttons */
+    .summary-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(9, 6, 20, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .summary-price {
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      background: linear-gradient(90deg, #facc15, #f59e0b);
+      color: #111827;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+      transition: transform 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      background: rgba(2, 132, 199, 0.16);
+      color: #e0f2fe;
+      text-decoration: none;
+      text-align: center;
+      display: block;
+    }
+
+    /* 3-Step Guide */
+    .guide-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .guide-step:last-child {
+      border-bottom: none;
+    }
+
+    .circle-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(168, 85, 247, 0.25);
+      border: 1px solid #c084fc;
+      color: #f3e8ff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.76rem;
+      color: #94a3b8;
+      margin-top: 18px;
+    }
+
+    .footer-note a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Sticky Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">LUFFY</span>
+        <span>STORE</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-pill" id="langToggle" onclick="toggleLanguage()">
+          🌐 <span id="langLabel">ភាសាខ្មែរ</span>
+        </button>
+        <a class="btn-pill order-online" href="#order-section" data-i18n="orderOnline">
+          BUY NOW
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <div class="hero-top">
+        <span class="tag-promo" data-i18n="promoBadge">🔥 30-DAY PROMOTION</span>
+        <span class="tag-trust">FAST • SAFE • 100%</span>
+      </div>
+      <h1 class="hero-title">LUFFY <span>STORE</span></h1>
+      <p class="hero-sub" data-i18n="heroSub">
+        Select your Robux package and click Buy to jump straight into Telegram chat.
+      </p>
+
+      <div class="delivery-strip">
+        <span class="fast" data-i18n="fastDelivery">⚡ ROBUX SENT IN 1–2 MIN</span>
+        <span data-i18n="needUsername">NEED ONLY YOUR GAME USERNAME</span>
+      </div>
+
+      <a class="tg-link-box" href="https://t.me/Bloxfruitreseller1230" target="_blank" rel="noopener noreferrer">
+        <span>💬 Chat to @Bloxfruitreseller1230</span>
+        <span>t.me/Bloxfruitreseller1230 ↗</span>
+      </a>
+    </section>
+
+    <!-- Trust Perks -->
+    <div class="perks-bar">
+      <div data-i18n="perk1">⚡ FAST</div>
+      <div data-i18n="perk2">🔒 DIRECT CHAT</div>
+      <div data-i18n="perk3">💬 FRIENDLY SUPPORT</div>
+    </div>
+
+    <!-- Section Headline -->
+    <div class="section-kicker" data-i18n="kicker">THE ULTIMATE ROBUX SHOP</div>
+    <h2 class="section-headline" data-i18n="headline">POWER UP YOUR GAME</h2>
+    <p class="section-desc" data-i18n="subdesc">
+      Enter your Roblox username, pick a Robux package, and tap Buy to open Telegram chat directly.
+    </p>
+
+    <!-- Order Section -->
+    <section class="step-card" id="order-section">
+      <div class="step-header">
+        <span class="step-num">01</span>
+        <h3 class="step-title" data-i18n="stepTitle">Select Robux &amp; Buy</h3>
+      </div>
+      <p class="step-note" data-i18n="stepNote">
+        Clicking Buy opens Telegram chat with @Bloxfruitreseller1230 and your order details ready to send.
+      </p>
+
+      <label class="input-label" for="robloxUsername" data-i18n="usernameLabel">YOUR ROBLOX USERNAME</label>
+      <input
+        id="robloxUsername"
+        class="username-input"
+        type="text"
+        placeholder="Enter Roblox username"
+        autocomplete="off"
+      />
+      <p class="safety-hint" data-i18n="safetyHint">
+        We only need your username. Never give anyone your password or verification code.
+      </p>
+
+      <div class="package-grid" id="packageGrid"></div>
+
+      <div class="summary-box">
+        <span data-i18n="yourPackageLabel">YOUR PACKAGE</span>
+        <span class="summary-price" id="summaryText">100 Robux • $0.95</span>
+      </div>
+
+      <div class="action-stack">
+        <button type="button" class="btn-primary" onclick="buyNowToChat()" data-i18n="buyBtn">
+          ✦ BUY NOW – OPEN TELEGRAM CHAT ↗
+        </button>
+        <a class="btn-ghost" href="https://t.me/Bloxfruitreseller1230" target="_blank" rel="noopener noreferrer" data-i18n="chatBtn">
+          ✈ OPEN CHAT (@Bloxfruitreseller1230)
+        </a>
+      </div>
+    </section>
+
+    <!-- 3-Step Guide -->
+    <section class="step-card">
+      <div class="guide-step">
+        <span class="circle-badge">1</span>
+        <div>
+          <strong data-i18n="guide1Title">CHOOSE</strong>
+          <p class="step-note" style="margin:0" data-i18n="guide1Desc">Enter your username and select Robux.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="circle-badge">2</span>
+        <div>
+          <strong data-i18n="guide2Title">CLICK BUY</strong>
+          <p class="step-note" style="margin:0" data-i18n="guide2Desc">Loads Telegram chat with your order pre-filled.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="circle-badge">3</span>
+        <div>
+          <strong data-i18n="guide3Title">SEND &amp; PAY</strong>
+          <p class="step-note" style="margin:0" data-i18n="guide3Desc">Send the message and complete payment in chat.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 12px; font-size: 0.78rem; color: #cbd5e1;" data-i18n="footerBoxNote">
+        👑 <strong>LUFFY STORE</strong> • Robux Top Up • <strong>t.me/Bloxfruitreseller1230</strong>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Telegram: <a href="https://t.me/Bloxfruitreseller1230" target="_blank" rel="noopener noreferrer">@Bloxfruitreseller1230</a> •
+      Proofs: <a href="https://t.me/proofok123" target="_blank" rel="noopener noreferrer">t.me/proofok123</a>
+    </div>
+  </div>
+
+  <script>
+    const TELEGRAM_USERNAME = "Bloxfruitreseller1230";
+
+    const PACKAGES = [
+      { robux: 25, price: "$0.30", tag: "" },
+      { robux: 50, price: "$0.50", tag: "Hot" },
+      { robux: 100, price: "$0.95", tag: "Best Seller" },
+      { robux: 200, price: "$1.90", tag: "" },
+      { robux: 300, price: "$2.95", tag: "" },
+      { robux: 400, price: "$3.95", tag: "" },
+      { robux: 500, price: "$4.95", tag: "Popular" },
+      { robux: 1000, price: "$10.00", tag: "Value" }
+    ];
+
+    const I18N = {
+      en: {
+        langBtn: "ភាសាខ្មែរ",
+        orderOnline: "BUY NOW",
+        promoBadge: "🔥 30-DAY PROMOTION",
+        heroSub: "Select your Robux package and click Buy to jump straight into Telegram chat.",
+        fastDelivery: "⚡ ROBUX SENT IN 1–2 MIN",
+        needUsername: "NEED ONLY YOUR GAME USERNAME",
+        perk1: "⚡ FAST",
+        perk2: "🔒 DIRECT CHAT",
+        perk3: "💬 FRIENDLY SUPPORT",
+        kicker: "THE ULTIMATE ROBUX SHOP",
+        headline: "POWER UP YOUR GAME",
+        subdesc: "Enter your Roblox username, pick a Robux package, and tap Buy to open Telegram chat directly.",
+        stepTitle: "Select Robux & Buy",
+        stepNote: "Clicking Buy opens Telegram chat with @Bloxfruitreseller1230 and your order details ready to send.",
+        usernameLabel: "YOUR ROBLOX USERNAME",
+        safetyHint: "We only need your username. Never give anyone your password or verification code.",
+        yourPackageLabel: "YOUR PACKAGE",
+        buyBtn: "✦ BUY NOW – OPEN TELEGRAM CHAT ↗",
+        chatBtn: "✈ OPEN CHAT (@Bloxfruitreseller1230)",
+        guide1Title: "CHOOSE",
+        guide1Desc: "Enter your username and select Robux.",
+        guide2Title: "CLICK BUY",
+        guide2Desc: "Loads Telegram chat with your order pre-filled.",
+        guide3Title: "SEND & PAY",
+        guide3Desc: "Send the message and complete payment in chat.",
+        footerBoxNote: "👑 <strong>LUFFY STORE</strong> • Robux Top Up • <strong>t.me/Bloxfruitreseller1230</strong>"
+      },
+      km: {
+        langBtn: "English",
+        orderOnline: "ទិញឥឡូវ",
+        promoBadge: "🔥 ប្រូម៉ូសិន ៣០ ថ្ងៃ",
+        heroSub: "ជ្រើសរើសកញ្ចប់ Robux រួចចុច ទិញ ដើម្បីចូលទៅឆាត Telegram ផ្ទាល់។",
+        fastDelivery: "⚡ ផ្ញើ Robux ក្នុង ១–២ នាទី",
+        needUsername: "ត្រូវការតែឈ្មោះគណនីហ្គេម",
+        perk1: "⚡ រហ័ស",
+        perk2: "🔒 ឆាតផ្ទាល់",
+        perk3: "💬 ជំនួយរួសរាយ",
+        kicker: "ហាង ROBUX ដ៏ល្អបំផុត",
+        headline: "បង្កើនថាមពលហ្គេមរបស់អ្នក",
+        subdesc: "បញ្ចូលឈ្មោះ Roblox ជ្រើសរើសកញ្ចប់ Robux រួចចុច ទិញ ដើម្បីបើកឆាត Telegram ភ្លាមៗ។",
+        stepTitle: "ជ្រើសរើស Robux និងទិញ",
+        stepNote
